@@ -27,7 +27,7 @@ export interface SearchResult {
   isEnd: boolean;
 }
 
-export type SyncStatus = "synced" | "pending";
+type SyncStatus = "synced" | "pending";
 
 export interface FavoriteRecord {
   isbn: string;

@@ -1,15 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { fallback, zodSearchValidator } from "@tanstack/router-zod-adapter";
 import { z } from "zod";
 import { SearchPage } from "@/pages/search-page";
 
 const searchSchema = z.object({
-  query: fallback(z.string(), ""),
-  page: fallback(z.coerce.number().int().positive(), 1),
-  target: fallback(z.enum(["title", "person", "publisher"]), "title"),
+  query: z.string().catch("").default(""),
+  page: z.coerce.number().int().positive().catch(1).default(1),
+  target: z.enum(["title", "person", "publisher"]).catch("title").default("title"),
 });
 
 export const Route = createFileRoute("/search")({
-  validateSearch: zodSearchValidator(searchSchema),
+  validateSearch: searchSchema,
   component: SearchPage,
 });

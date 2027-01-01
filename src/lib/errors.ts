@@ -1,10 +1,5 @@
 type AppErrorCode =
-  | "API_KEY_MISSING"
-  | "UNAUTHORIZED"
-  | "RATE_LIMIT"
-  | "SERVER"
-  | "NETWORK"
-  | "UNKNOWN";
+  "API_KEY_MISSING" | "UNAUTHORIZED" | "RATE_LIMIT" | "SERVER" | "NETWORK" | "UNKNOWN";
 
 export class AppError extends Error {
   readonly code: AppErrorCode;
